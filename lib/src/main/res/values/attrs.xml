@@ -10,6 +10,6 @@
         <attr name="dview_el_arrowDown" format="reference" />
         <attr name="dview_el_arrowUp" format="reference" />
         <attr name="dview_el_arrowTintColor" format="color|reference" />
-        <attr name="dview_el_headerBackground" format="color|reference" />
+        <attr name="dview_el_headerBackground" format="reference" />
     </declare-styleable>
 </resources>

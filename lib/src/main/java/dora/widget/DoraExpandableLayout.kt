@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +14,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorInt
+import androidx.annotation.DrawableRes
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.ImageViewCompat
@@ -73,8 +76,8 @@ class DoraExpandableLayout @JvmOverloads constructor(
             }
 
             if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_headerBackground)) {
-                val headerBg = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_headerBackground)
-                ViewCompat.setBackgroundTintList(header, headerBg)
+                val headerBg = a.getDrawable(R.styleable.DoraExpandableLayout_dview_el_headerBackground)
+                header.background = headerBg
             }
 
             a.recycle()
@@ -103,9 +106,14 @@ class DoraExpandableLayout @JvmOverloads constructor(
         ImageViewCompat.setImageTintList(arrow, ColorStateList.valueOf(color))
     }
 
-    /** 动态设置标题区域背景色 */
-    fun setHeaderBackground(@ColorInt color: Int) {
-        ViewCompat.setBackgroundTintList(header, ColorStateList.valueOf(color))
+    /** 动态设置标题区域背景 */
+    fun setHeaderBackground(@DrawableRes drawableRes: Int) {
+        header.background = ContextCompat.getDrawable(context, drawableRes)
+    }
+
+    /** 动态设置标题区域背景 */
+    fun setHeaderBackground(drawable: Drawable) {
+        header.background = drawable
     }
 
     fun setContent(view: View) {
