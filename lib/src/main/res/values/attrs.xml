@@ -11,6 +11,5 @@
         <attr name="dview_el_arrowUp" format="reference" />
         <attr name="dview_el_arrowTintColor" format="color|reference" />
         <attr name="dview_el_headerBackground" format="color|reference" />
-        <attr name="dview_el_contentBackground" format="color|reference" />
     </declare-styleable>
 </resources>

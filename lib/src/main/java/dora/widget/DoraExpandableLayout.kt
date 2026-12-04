@@ -58,7 +58,7 @@ class DoraExpandableLayout @JvmOverloads constructor(
                 R.drawable.dview_chevron_up
             )
 
-            // 解析标题颜色和大小 (注意：这里使用了更新后的属性名 titleTextColor / titleTextSize)
+            // 解析标题颜色和大小
             if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_titleTextColor)) {
                 titleView.setTextColor(a.getColor(R.styleable.DoraExpandableLayout_dview_el_titleTextColor, 0xFF000000.toInt()))
             }
@@ -66,28 +66,18 @@ class DoraExpandableLayout @JvmOverloads constructor(
                 titleView.textSize = a.getDimension(R.styleable.DoraExpandableLayout_dview_el_titleTextSize, 16f)
             }
 
-            // 2. 解析新增的 Tint 和 Background 属性
-            // 箭头图标着色
+            // 2. 解析箭头着色与标题背景
             if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_arrowTintColor)) {
                 val tintColor = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_arrowTintColor)
-                // 使用 ImageViewCompat 确保低版本兼容性
                 ImageViewCompat.setImageTintList(arrow, tintColor)
             }
 
-            // 标题区域背景着色
             if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_headerBackground)) {
                 val headerBg = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_headerBackground)
-                // 使用 ViewCompat 确保低版本兼容性
                 ViewCompat.setBackgroundTintList(header, headerBg)
             }
 
-            // 内容区域背景着色
-            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_contentBackground)) {
-                val contentBg = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_contentBackground)
-                ViewCompat.setBackgroundTintList(contentContainer, contentBg)
-            }
-
-            a.recycle() // 务必回收 TypedArray
+            a.recycle()
         }
 
         arrow.setImageResource(if (isExpanded) arrowUpRes else arrowDownRes)
@@ -116,11 +106,6 @@ class DoraExpandableLayout @JvmOverloads constructor(
     /** 动态设置标题区域背景色 */
     fun setHeaderBackground(@ColorInt color: Int) {
         ViewCompat.setBackgroundTintList(header, ColorStateList.valueOf(color))
-    }
-
-    /** 动态设置内容区域背景色 */
-    fun setContentBackground(@ColorInt color: Int) {
-        ViewCompat.setBackgroundTintList(contentContainer, ColorStateList.valueOf(color))
     }
 
     fun setContent(view: View) {
