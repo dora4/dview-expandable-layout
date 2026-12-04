@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.ColorStateList
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +13,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorInt
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.ImageViewCompat
 import dora.widget.expandablelayout.R
 
 class DoraExpandableLayout @JvmOverloads constructor(
@@ -41,6 +44,8 @@ class DoraExpandableLayout @JvmOverloads constructor(
 
         attrs?.let {
             val a = context.obtainStyledAttributes(it, R.styleable.DoraExpandableLayout)
+
+            // 1. 解析基础属性
             titleView.text = a.getString(R.styleable.DoraExpandableLayout_dview_el_titleText) ?: ""
             isExpanded = a.getBoolean(R.styleable.DoraExpandableLayout_dview_el_startExpanded, false)
             animDuration = a.getInt(R.styleable.DoraExpandableLayout_dview_el_animationDuration, 300).toLong()
@@ -52,13 +57,37 @@ class DoraExpandableLayout @JvmOverloads constructor(
                 R.styleable.DoraExpandableLayout_dview_el_arrowUp,
                 R.drawable.dview_chevron_up
             )
-            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_titleColor)) {
-                titleView.setTextColor(a.getColor(R.styleable.DoraExpandableLayout_dview_el_titleColor, 0xFF000000.toInt()))
+
+            // 解析标题颜色和大小 (注意：这里使用了更新后的属性名 titleTextColor / titleTextSize)
+            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_titleTextColor)) {
+                titleView.setTextColor(a.getColor(R.styleable.DoraExpandableLayout_dview_el_titleTextColor, 0xFF000000.toInt()))
             }
-            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_titleSize)) {
-                titleView.textSize = a.getDimension(R.styleable.DoraExpandableLayout_dview_el_titleSize, 16f)
+            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_titleTextSize)) {
+                titleView.textSize = a.getDimension(R.styleable.DoraExpandableLayout_dview_el_titleTextSize, 16f)
             }
-            a.recycle()
+
+            // 2. 解析新增的 Tint 和 Background 属性
+            // 箭头图标着色
+            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_arrowTintColor)) {
+                val tintColor = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_arrowTintColor)
+                // 使用 ImageViewCompat 确保低版本兼容性
+                ImageViewCompat.setImageTintList(arrow, tintColor)
+            }
+
+            // 标题区域背景着色
+            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_headerBackground)) {
+                val headerBg = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_headerBackground)
+                // 使用 ViewCompat 确保低版本兼容性
+                ViewCompat.setBackgroundTintList(header, headerBg)
+            }
+
+            // 内容区域背景着色
+            if (a.hasValue(R.styleable.DoraExpandableLayout_dview_el_contentBackground)) {
+                val contentBg = a.getColorStateList(R.styleable.DoraExpandableLayout_dview_el_contentBackground)
+                ViewCompat.setBackgroundTintList(contentContainer, contentBg)
+            }
+
+            a.recycle() // 务必回收 TypedArray
         }
 
         arrow.setImageResource(if (isExpanded) arrowUpRes else arrowDownRes)
@@ -66,6 +95,8 @@ class DoraExpandableLayout @JvmOverloads constructor(
 
         header.setOnClickListener { toggle() }
     }
+
+    // --- 对外暴露的 Setter 方法 ---
 
     fun setTitle(text: CharSequence) { titleView.text = text }
 
@@ -75,6 +106,21 @@ class DoraExpandableLayout @JvmOverloads constructor(
 
     fun setTitleSize(sizeSp: Float) {
         titleView.textSize = sizeSp
+    }
+
+    /** 动态设置箭头图标颜色 */
+    fun setArrowTintColor(@ColorInt color: Int) {
+        ImageViewCompat.setImageTintList(arrow, ColorStateList.valueOf(color))
+    }
+
+    /** 动态设置标题区域背景色 */
+    fun setHeaderBackground(@ColorInt color: Int) {
+        ViewCompat.setBackgroundTintList(header, ColorStateList.valueOf(color))
+    }
+
+    /** 动态设置内容区域背景色 */
+    fun setContentBackground(@ColorInt color: Int) {
+        ViewCompat.setBackgroundTintList(contentContainer, ColorStateList.valueOf(color))
     }
 
     fun setContent(view: View) {

@@ -3,11 +3,14 @@
 <resources>
     <declare-styleable name="DoraExpandableLayout">
         <attr name="dview_el_titleText" format="string|reference" />
-        <attr name="dview_el_titleColor" format="color|reference" />
-        <attr name="dview_el_titleSize" format="dimension|reference" />
+        <attr name="dview_el_titleTextColor" format="color|reference" />
+        <attr name="dview_el_titleTextSize" format="dimension|reference" />
         <attr name="dview_el_startExpanded" format="boolean" />
         <attr name="dview_el_animationDuration" format="integer" />
         <attr name="dview_el_arrowDown" format="reference" />
         <attr name="dview_el_arrowUp" format="reference" />
+        <attr name="dview_el_arrowTintColor" format="color|reference" />
+        <attr name="dview_el_headerBackground" format="color|reference" />
+        <attr name="dview_el_contentBackground" format="color|reference" />
     </declare-styleable>
 </resources>
